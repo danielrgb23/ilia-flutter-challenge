@@ -1,3 +1,3 @@
-const String apiKey = "SUA API KEY AQUI";
-const String header = "SEU HEADER DA API AQUI";
+// const String apiKey = ADICIONE SUA API_KEY;
+// const String header = ADICIONER O HEARDER DAS REQUISIÇÔES;
 const String urlBaseImages = "https://image.tmdb.org/t/p/w1280/";
