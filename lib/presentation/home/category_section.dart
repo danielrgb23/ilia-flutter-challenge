@@ -31,7 +31,9 @@ class CategorySection extends StatelessWidget {
               onRetry: () => bloc.add(const MovieListRequested()),
             ),
             MovieListStatus.success when state.movies.isEmpty =>
-              const EmptyView(message: 'Nenhum filme nesta lista por enquanto.'),
+              const EmptyView(
+                message: 'Nenhum filme nesta lista por enquanto.',
+              ),
             MovieListStatus.success => ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16),

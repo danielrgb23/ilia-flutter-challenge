@@ -82,16 +82,16 @@ class MoodParser {
     r'\b(\d{1,2}(?:[.,]5)?) ?(?:h|horas?)(?: ?e ?| )?'
     r'(?:(\d{1,2})(?: ?(?:min\w*|m))?|(meia))?\b',
   );
-  static final _hoursInWords = RegExp(
-    r'\b(uma|duas|tres) horas?( e meia)?\b',
-  );
+  static final _hoursInWords = RegExp(r'\b(uma|duas|tres) horas?( e meia)?\b');
   static final _minutes = RegExp(r'\b(\d{2,3}) ?min');
 
   ParsedMood parse(String request) {
     final quoted = RegExp('["“”]([^"“”]+)["“”]').firstMatch(request);
     final title = quoted?.group(1)?.trim();
     final text = normalizeText(
-      quoted == null ? request : request.replaceRange(quoted.start, quoted.end, ' '),
+      quoted == null
+          ? request
+          : request.replaceRange(quoted.start, quoted.end, ' '),
     );
     final (genres, excluded) = _genres(text);
     final (minYear, maxYear) = _years(text);
@@ -121,9 +121,8 @@ class MoodParser {
   }
 
   (int?, int?) _years(String text) {
-    final decade = RegExp(
-      r'\b(?:anos|decada de) (\d{4}|\d{2})\b',
-    ).firstMatch(text);
+    final decade = RegExp(r'\b(?:anos|decada de) (\d{4}|\d{2})\b')
+        .firstMatch(text);
     if (decade != null) {
       final value = int.parse(decade.group(1)!);
       final start = switch (value) {
@@ -206,7 +205,8 @@ class MoodParser {
         max = minutes;
       }
     }
-    if (max == null && RegExp(r'\b(?:curt[oa]s?|rapid[oa]s?)\b').hasMatch(text)) {
+    if (max == null &&
+        RegExp(r'\b(?:curt[oa]s?|rapid[oa]s?)\b').hasMatch(text)) {
       max = 100;
     }
     return (min, max);

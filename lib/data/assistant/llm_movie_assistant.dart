@@ -85,10 +85,8 @@ class LlmMovieAssistant implements MovieAssistant {
     final items = <int, Recommendation>{};
     var discarded = 0;
     for (final item in raw) {
-      if (item case {
-        'movie_id': final num id,
-        'reason': final String reason,
-      } when seenMovies.containsKey(id)) {
+      if (item case {'movie_id': final num id, 'reason': final String reason}
+          when seenMovies.containsKey(id)) {
         final movie = seenMovies[id]!;
         items.putIfAbsent(
           movie.id,

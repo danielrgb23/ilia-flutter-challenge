@@ -126,7 +126,9 @@ class MovieToolbox {
   Set<Genre> _genres(Map<String, Object?> args, String key) {
     final value = args[key];
     if (value == null) return const {};
-    if (value is! List<Object?>) throw _InvalidArgument('$key deve ser uma lista');
+    if (value is! List<Object?>) {
+      throw _InvalidArgument('$key deve ser uma lista');
+    }
     return {
       for (final name in value)
         (name is String ? Genre.fromName(name) : null) ??

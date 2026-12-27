@@ -44,9 +44,9 @@ class TmdbMovieRepository implements MovieRepository {
       _getPage('/search/movie', page, {'query': query});
 
   @override
-  Future<MoviePage> discover(MovieFilter filter, {int page = 1}) {
+  Future<MoviePage> discover(MovieFilter filter, {int page = 1}) async {
     final genreSeparator = filter.matchAnyGenre ? '|' : ',';
-    return _getPage('/discover/movie', page, {
+    final result = await _getPage('/discover/movie', page, {
       'sort_by': 'popularity.desc',
       if (filter.genres.isNotEmpty)
         'with_genres': filter.genres.map((g) => g.id).join(genreSeparator),
@@ -54,17 +54,26 @@ class TmdbMovieRepository implements MovieRepository {
         'without_genres': filter.excludedGenres.map((g) => g.id).join(','),
       if (filter.minYear case final year?)
         'primary_release_date.gte': '$year-01-01',
-      if (_latestRelease(filter) case final date?)
-        'primary_release_date.lte': date,
+      'primary_release_date.lte': ?_latestRelease(filter),
       // Duração zero significa "não informada": fora quando há limite máximo.
       if (filter.minRuntime != null || filter.maxRuntime != null)
         'with_runtime.gte': filter.minRuntime ?? 1,
-      if (filter.maxRuntime case final minutes?) 'with_runtime.lte': minutes,
+      'with_runtime.lte': ?filter.maxRuntime,
       if (filter.minRating case final rating?) ...{
         'vote_average.gte': rating,
         'vote_count.gte': _minVotesForRating,
       },
     });
+    // A documentação não define como `without_genres` combina vários gêneros;
+    // conferir aqui garante que nenhum gênero recusado passe.
+    return MoviePage(
+      movies: [
+        for (final movie in result.movies)
+          if (!movie.genres.any(filter.excludedGenres.contains)) movie,
+      ],
+      page: result.page,
+      totalPages: result.totalPages,
+    );
   }
 
   /// Data limite em `aaaa-mm-dd`: o que vier primeiro entre o fim do ano
@@ -105,7 +114,9 @@ class TmdbMovieRepository implements MovieRepository {
     int page, [
     Map<String, Object?> query = const {},
   ]) async {
-    final result = moviePageFromJson(await _get(path, {...query, 'page': page}));
+    final result = moviePageFromJson(
+      await _get(path, {...query, 'page': page}),
+    );
     return result.totalPages <= _maxPage
         ? result
         : MoviePage(

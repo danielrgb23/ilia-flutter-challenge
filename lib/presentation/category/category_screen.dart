@@ -42,7 +42,9 @@ class CategoryScreen extends StatelessWidget {
               onRetry: () => bloc.add(const MovieListRequested()),
             ),
             MovieListStatus.success when state.movies.isEmpty =>
-              const EmptyView(message: 'Nenhum filme nesta lista por enquanto.'),
+              const EmptyView(
+                message: 'Nenhum filme nesta lista por enquanto.',
+              ),
             MovieListStatus.success => MovieGrid(
               movies: state.movies,
               page: state.page,
