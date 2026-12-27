@@ -1,4 +1,4 @@
-package com.example.ilia_movies
+package com.example.cine_catalogo
 
 import io.flutter.embedding.android.FlutterActivity
 

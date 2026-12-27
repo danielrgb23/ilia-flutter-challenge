@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Necessária também em release: catálogo, imagens, trailers e Gemini. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <application
-        android:label="ilia_movies"
+        android:label="Cine Catálogo"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
