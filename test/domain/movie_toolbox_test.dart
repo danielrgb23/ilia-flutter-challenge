@@ -50,7 +50,7 @@ void main() {
     expect(result['movies'], hasLength(MovieToolbox.maxResults));
     expect(toolbox.seenMovies.keys, containsAll([1, 10]));
     expect(toolbox.seenMovies, isNot(contains(11)));
-    expect(toolbox.usages.single.summary, '"filme" → 10 filmes');
+    expect(toolbox.usages.single.summary, '"filme": 10 filmes');
   });
 
   final invalidCalls = <String, (String, Map<String, Object?>)>{
