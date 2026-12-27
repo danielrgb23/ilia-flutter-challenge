@@ -1,11 +1,11 @@
 {
-    "name": "ilia_movies",
-    "short_name": "ilia_movies",
+    "name": "Cine Catálogo",
+    "short_name": "Cine Catálogo",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#1C1D38",
+    "theme_color": "#1C1D38",
+    "description": "Catálogo de filmes em Flutter com sugestões por linguagem natural.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
