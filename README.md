@@ -77,10 +77,10 @@ O assistente não responde de memória. Ele consulta o catálogo por três ferra
 | | `demo` (padrão) | `gemini` |
 |---|---|---|
 | Quem interpreta o pedido | Regras locais, sem modelo de IA | Gemini, pelo Firebase AI Logic |
-| Rede e custo | Nenhum além do catálogo | De 2 a 6 chamadas ao modelo por pedido, na cota ou no plano do seu projeto Firebase |
+| Rede e custo | Nenhum além do catálogo | Até 6 chamadas ao modelo por pedido, na cota ou no plano do seu projeto Firebase |
 | Ativação | Nenhuma | `AI_PROVIDER=gemini` e as variáveis `FIREBASE_*` |
 
-Para usar o Gemini, crie um projeto Firebase, ative o AI Logic com a Gemini Developer API e preencha as variáveis de `env.example.json`. Consulte os [preços e cotas](https://ai.google.dev/gemini-api/docs/pricing) antes. Em um app publicado, ative também o [App Check](https://firebase.google.com/docs/ai-logic/app-check), que este projeto não configura.
+Para usar o Gemini, crie um projeto Firebase, ative o AI Logic com a Gemini Developer API e preencha as variáveis de `env.example.json`. Consulte os [preços e cotas](https://ai.google.dev/gemini-api/docs/pricing) antes. No nível gratuito, o Google usa o conteúdo enviado para melhorar os produtos dele. Em um app publicado, ative também o [App Check](https://firebase.google.com/docs/ai-logic/app-check), que este projeto não configura.
 
 Os termos do TMDB têm restrições ao uso com IA. Por isso, Gemini e catálogo real não funcionam juntos sem uma liberação explícita ([ADR 3](docs/adr/0003-dados-do-tmdb-e-ia.md)).
 
@@ -92,7 +92,7 @@ flutter test
 
 Os testes cobrem a API do TMDB com respostas simuladas, o catálogo fictício, a paginação, a busca, o interpretador, as ferramentas, a conversa com um modelo falso (IDs inventados, saída malformada, queda de rede) e as telas principais.
 
-O CI verifica formatação, análise estática e testes, e compila o APK de debug.
+O CI verifica formatação, análise estática e testes, e compila o APK de debug e a versão web.
 
 ## Decisões e limitações
 
@@ -103,7 +103,7 @@ O CI verifica formatação, análise estática e testes, e compila o APK de debu
 
 Limitações:
 
-- O CI só compila Android. iOS e web estão configurados, mas não verificados. As pastas de desktop foram removidas.
+- O CI compila Android e web, mas não executa o app em aparelho. O iOS está configurado e não foi compilado. As pastas de desktop foram removidas.
 - As chamadas reais ao TMDB e ao Gemini não fazem parte dos testes automatizados.
 - Não há cache em disco: sem rede, o catálogo real não abre.
 - O interpretador local entende gênero, época, duração e nota por palavras-chave, em português.

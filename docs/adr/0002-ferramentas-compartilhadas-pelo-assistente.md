@@ -17,5 +17,5 @@ Um modelo de linguagem pode inventar filmes, trocar anos e ignorar limites. O ap
 ## Consequências
 
 - Um filme inexistente não chega à tela. Um motivo mal escrito ainda pode chegar, porque é texto do modelo.
-- Cada pedido ao Gemini usa de 2 a 6 chamadas.
+- Cada pedido ao Gemini usa até 6 chamadas.
 - O interpretador local entende só o vocabulário previsto e avisa quando não reconhece nada.
