@@ -107,7 +107,7 @@ class MovieToolbox {
     _usages.add(
       ToolUsage(
         tool: tool,
-        summary: '$description → $count ${count == 1 ? 'filme' : 'filmes'}',
+        summary: '$description: $count ${count == 1 ? 'filme' : 'filmes'}',
       ),
     );
     return {'movies': selected.map(_toJson).toList()};
@@ -167,10 +167,12 @@ class MovieToolbox {
         'sem ${filter.excludedGenres.map((genre) => genre.label).join(', ')}',
       if (filter.minYear != null && filter.minYear == filter.maxYear)
         'de ${filter.minYear}'
-      else ...[
-        if (filter.minYear != null) 'a partir de ${filter.minYear}',
-        if (filter.maxYear != null) 'até ${filter.maxYear}',
-      ],
+      else if (filter.minYear != null && filter.maxYear != null)
+        'de ${filter.minYear} a ${filter.maxYear}'
+      else if (filter.minYear != null)
+        'a partir de ${filter.minYear}'
+      else if (filter.maxYear != null)
+        'até ${filter.maxYear}',
       if (filter.minRuntime != null) 'no mínimo ${filter.minRuntime} min',
       if (filter.maxRuntime != null) 'no máximo ${filter.maxRuntime} min',
       if (filter.minRating != null)
