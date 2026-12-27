@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -26,8 +26,6 @@ jobs:
           cache: true
       - run: flutter --version
       - run: flutter pub get
-      - name: Lockfile (temporário)
-        run: base64 -w 200 pubspec.lock
       - name: Formatação
         run: |
           dart format .
@@ -38,14 +36,19 @@ jobs:
       - name: Testes
         if: always()
         run: flutter test --reporter expanded
+      - name: Capturas (temporário)
+        if: always()
+        run: |
+          flutter test tool/screenshots_test.dart --update-goldens
+          for f in docs/screenshots/*.png; do echo "@@$f"; base64 -w 1000 $f; done; echo '@@fim'
 
   android:
     name: Android (debug)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
