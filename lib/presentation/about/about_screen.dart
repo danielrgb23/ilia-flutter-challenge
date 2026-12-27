@@ -10,9 +10,9 @@ class AboutScreen extends StatelessWidget {
   static const tmdbNotice =
       'This product uses the TMDB API but is not endorsed or certified by TMDB.';
 
-  static Future<void> open(BuildContext context) => Navigator.of(
-    context,
-  ).push(MaterialPageRoute<void>(builder: (_) => const AboutScreen()));
+  static Future<void> open(BuildContext context) =>
+      Navigator.of(context)
+          .push(MaterialPageRoute<void>(builder: (_) => const AboutScreen()));
 
   @override
   Widget build(BuildContext context) {

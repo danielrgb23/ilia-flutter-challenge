@@ -20,9 +20,8 @@ void main() {
   }) async {
     configureDependencies(config);
     if (repository != null) {
-      getIt
-        ..unregister<MovieRepository>()
-        ..registerSingleton<MovieRepository>(repository);
+      await getIt.unregister<MovieRepository>();
+      getIt.registerSingleton<MovieRepository>(repository);
     }
     await tester.pumpWidget(const CineCatalogoApp());
     await tester.pumpAndSettle();
@@ -135,7 +134,7 @@ void main() {
     tester,
   ) async {
     await pumpApp(tester);
-    await tester.tap(find.byIcon(Icons.info_outline).first);
+    await tester.tap(find.widgetWithIcon(IconButton, Icons.info_outline));
     await tester.pumpAndSettle();
     expect(find.text(AboutScreen.tmdbNotice), findsOneWidget);
   });

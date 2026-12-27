@@ -166,6 +166,31 @@ void main() {
     expect(query['primary_release_date.lte'], '2026-12-27');
   });
 
+  test('discover nunca devolve um gênero recusado', () async {
+    final (repository, _) = _build(
+      (_) => _json(
+        _page([
+          {
+            'id': 1,
+            'title': 'Com terror',
+            'genre_ids': [53, 27],
+          },
+          {
+            'id': 2,
+            'title': 'Sem terror',
+            'genre_ids': [53],
+          },
+        ]),
+      ),
+    );
+
+    final page = await repository.discover(
+      const MovieFilter(excludedGenres: {Genre.horror, Genre.war}),
+    );
+
+    expect(page.movies.single.title, 'Sem terror');
+  });
+
   group('detalhes', () {
     Map<String, Object?> details(List<Object?> videos) => {
       'id': 7,

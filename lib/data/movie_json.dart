@@ -61,11 +61,9 @@ String? trailerFromJson(Object? json) {
   if (json case {'results': final List<Object?> results}) {
     String? fallback;
     for (final video in results) {
-      if (video case {
-        'site': 'YouTube',
-        'type': 'Trailer',
-        'key': final String key,
-      } when key.isNotEmpty) {
+      if (video
+          case {'site': 'YouTube', 'type': 'Trailer', 'key': final String key}
+          when key.isNotEmpty) {
         if (video case {'official': true}) return key;
         fallback ??= key;
       }

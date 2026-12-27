@@ -33,13 +33,13 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
-  Future<void> _refresh() => Future.wait([
-    for (final bloc in _blocs.values) _refreshList(bloc),
-  ]);
+  Future<void> _refresh() =>
+      Future.wait([for (final bloc in _blocs.values) _refreshList(bloc)]);
 
   Future<void> _refreshList(MovieListBloc bloc) async {
     final done = bloc.stream.firstWhere(
-      (state) => state.status != MovieListStatus.loading && !state.isLoadingMore,
+      (state) =>
+          state.status != MovieListStatus.loading && !state.isLoadingMore,
       orElse: () => bloc.state,
     );
     bloc.add(const MovieListRequested());

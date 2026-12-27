@@ -39,9 +39,8 @@ class MovieCard extends StatelessWidget {
                 movie.title,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(
-                  context,
-                ).textTheme.labelLarge?.copyWith(color: Colors.white),
+                style: Theme.of(context).textTheme.labelLarge
+                    ?.copyWith(color: Colors.white),
               ),
             ),
           ),

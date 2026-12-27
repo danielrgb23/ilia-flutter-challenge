@@ -60,7 +60,9 @@ class GeminiSession implements LlmSession {
       MovieToolbox.discover,
       'Lista filmes do catálogo que atendem aos filtros.',
       parameters: {
-        'genres': Schema.array(items: Schema.enumString(enumValues: _genreNames)),
+        'genres': Schema.array(
+          items: Schema.enumString(enumValues: _genreNames),
+        ),
         'match_any_genre': Schema.boolean(
           description: 'true: basta um dos gêneros. false: exige todos.',
         ),
