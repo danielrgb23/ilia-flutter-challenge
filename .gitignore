@@ -41,3 +41,8 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Configuração local com chaves (veja env.example.json)
+env.json
+env.*.json
+!env.example.json
