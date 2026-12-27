@@ -29,18 +29,15 @@ jobs:
       - name: Formatação
         run: |
           dart format .
-          git diff --exit-code -- '*.dart'
+          git diff --exit-code
       - name: Análise
         if: always()
         run: flutter analyze
       - name: Testes
         if: always()
         run: flutter test --reporter expanded
-      - name: Capturas (temporário)
-        if: always()
-        run: |
-          flutter test tool/screenshots_test.dart --update-goldens
-          for f in docs/screenshots/*.png; do echo "@@$f"; base64 -w 1000 $f; done; echo '@@fim'
+      - name: Build web
+        run: flutter build web
 
   android:
     name: Android (debug)
